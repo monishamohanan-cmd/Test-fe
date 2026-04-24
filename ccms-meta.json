@@ -1,0 +1,107 @@
+{
+  "client": {
+    "alpha": {
+      "domain": "dev.vegapay.tech",
+      "cloudfront": "E2WYEFIZCDST0E"
+    },
+    "sandbox": {
+      "domain": "client.sandbox.vegapay.tech",
+      "cloudfront": "E36CVHMP7HXXX4"
+    },
+    "production": {
+      "domain": "client.vegapay.tech",
+      "cloudfront": "E25HZEYLA7JVEH"
+    },
+    "unity": {
+      "domain": "unity-prod-client-cloudfront",
+      "cloudfront": "E3OB4G6RN4R8VM"
+    },
+    "unity_pre_prod": {
+      "domain": "client.unity-uat.vegapay.tech",
+      "cloudfront": "E2IGX45H25IO4G"
+    },
+    "pre_prod": {
+      "domain": "vegapay-preprod-client-cloudfront",
+      "cloudfront": "E2WH7HCFS6XKW5"
+    }
+  },
+  "back-office": {
+    "alpha": {
+      "domain": "dev.vegapay.tech",
+      "cloudfront": "E2WYEFIZCDST0E"
+    },
+    "sandbox": {
+      "domain": "back-office.sandbox.vegapay.tech",
+      "cloudfront": "E3J9VFPIAO4INQ"
+    },
+    "production": {
+      "domain": "back-office.vegapay.tech",
+      "cloudfront": "E2X7PLAZSVFUSM"
+    },
+    "unity": {
+      "domain": "unity-prod-back-office-cloudfront",
+      "cloudfront": "EPHJEEW6K163U"
+    },
+    "unity_pre_prod": {
+      "domain": "back-office.unity-uat.vegapay.tech",
+      "cloudfront": "E3J5AYHBSQYJPZ"
+    },
+    "pre_prod": {
+      "domain": "vegapay-preprod-back-office-cloudfront",
+      "cloudfront": "E340P209HALYSZ"
+    },
+    "staging": {
+      "domain": "vegapay-stage-back-office-cloudfront",
+      "cloudfront": "EGO0OY2100IOK"
+    }
+  },
+
+  "simulator": {
+    "alpha": {
+      "domain": "dev.vegapay.tech",
+      "cloudfront": "E2WYEFIZCDST0E"
+    },
+    "sandbox": {
+      "domain": "simulator.sandbox.vegapay.tech",
+      "cloudfront": "E1O5K2GJ2AWAD2"
+    },
+    "production": {
+      "domain": "simulator.vegapay.tech",
+      "cloudfront": "EOPKRKTOWMHJC"
+    },
+    "unity": {
+      "cloudfront": "E2CY0ZR9S73OUC",
+      "domain": "unity-prod-simulator-cloudfront"
+    },
+    "unity_pre_prod": {
+      "domain": "simulator.unity-uat.vegapay.tech",
+      "cloudfront": "E1BDW71S2C78NU"
+    },
+    "pre_prod": {
+      "domain": "vegapay-preprod-simulator-cloudfront",
+      "cloudfront": "E16VHJABSBBT0Y"
+    }
+  },
+  "program": {
+    "alpha": {
+      "domain": "dev.vegapay.tech",
+      "cloudfront": "E2WYEFIZCDST0E"
+    },
+    "sandbox": {
+      "domain": "program.sandbox.vegapay.tech",
+      "cloudfront": "E2V7VM37CHN5KM"
+    },
+    "production": {
+      "domain": "program.vegapay.tech",
+      "cloudfront": "E3RRRNMDF2LLZ4"
+    },
+    "unity_pre_prod": {
+      "domain": "program.unity-uat.vegapay.tech",
+      "cloudfront": "E1OR1JCD8HN4AE"
+    },
+    "pre_prod": {
+      "domain": "vegapay-preprod-program-cloudfront",
+      "cloudfront": "EYIJUOUIBVMNW"
+    }
+  }
+}

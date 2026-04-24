@@ -1,0 +1,44 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "esnext",
+    "lib": ["es2022", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@vegapay/api": ["libs/common/src/lib/api/index.ts"],
+      "@vegapay/assets/*": ["libs/ui/src/assets/*"],
+      "@vegapay/capri-colending": ["libs/capri-colending/src/index.ts"],
+      "@vegapay/ccms": ["libs/ccms/src/index.ts"],
+      "@vegapay/ccms/client/*": ["libs/ccms/src/lib/client/modules/*"],
+      "@vegapay/common": ["libs/common/src/index.ts"],
+      "@vegapay/forex": ["libs/forex/src/index.ts"],
+      "@vegapay/forex/api": ["libs/forex/src/lib/api/index.ts"],
+      "@vegapay/forex/types": ["libs/forex/src/lib/types/index.ts"],
+      "@vegapay/icons-v1": ["libs/icons/src/index.ts"],
+      "@vegapay/icons-v1/*": ["libs/icons/src/lib/*"],
+      "@vegapay/policy-dashboard": [
+        "libs/modules/policy-dashboard/src/index.ts"
+      ],
+      "@vegapay/queries": ["libs/common/src/lib/queries/index.ts"],
+      "@vegapay/shared-ui": ["libs/shared-ui/src/index.ts"],
+      "@vegapay/shared-ui-v2": ["libs/shared-ui-v2/src/index.ts"],
+      "@vegapay/shared-ui-v2/*": ["libs/shared-ui-v2/src/lib/*"],
+      "@vegapay/shared-ui/*": ["libs/shared-ui/src/lib/*"],
+      "@vegapay/types": ["libs/common/src/lib/types/index.ts"],
+      "@vegapay/ui": ["libs/ui/src/index.ts"],
+      "@vegapay/ui/*": ["libs/ui/src/lib/*"],
+      "@vegapay/utils": ["libs/common/src/lib/utils/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}
