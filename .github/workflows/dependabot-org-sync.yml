@@ -1,0 +1,92 @@
+name: Org Dependabot to Jira (All Repos Safe)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *"
+
+jobs:
+  dependabot-org-sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Fetch all org repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORG: vegapay
+        run: |
+          echo "Fetching repositories..."
+
+          curl -s \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/orgs/$ORG/repos?per_page=100" \
+            > repos.json
+
+          echo "Repos fetched:"
+          jq -r '.[].name' repos.json
+
+      - name: Scan all repos for Dependabot alerts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORG: vegapay
+        run: |
+          echo "Scanning repos for Dependabot alerts..."
+
+          > all_alerts.json
+
+          for repo in $(jq -r '.[].name' repos.json); do
+            echo "Checking $repo"
+
+            RESPONSE=$(curl -s \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$ORG/$repo/dependabot/alerts")
+
+            # Skip if API error or empty
+            if echo "$RESPONSE" | jq -e 'type=="array"' >/dev/null 2>&1; then
+              echo "$RESPONSE" | jq -c '.[]' >> all_alerts.json
+            fi
+          done
+
+          echo "Collected alerts:"
+          cat all_alerts.json
+
+      - name: Create Jira tickets
+        env:
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+          JIRA_DOMAIN: monisha.mohanan.atlassian.net
+          JIRA_PROJECT: VEGAP1
+        run: |
+          echo "Processing alerts..."
+
+          if [ ! -s all_alerts.json ]; then
+            echo "No alerts found"
+            exit 0
+          fi
+
+          cat all_alerts.json | jq -s '.' | jq -c '.[]' | while read alert; do
+
+            TITLE=$(echo "$alert" | jq -r '.security_advisory.summary // "No title"')
+            SEVERITY=$(echo "$alert" | jq -r '.security_advisory.severity // "unknown"')
+            PACKAGE=$(echo "$alert" | jq -r '.dependency.package.name // "unknown"')
+            URL=$(echo "$alert" | jq -r '.html_url // ""')
+
+            echo "Creating Jira issue for $PACKAGE"
+
+            curl -s -X POST \
+              "https://$JIRA_DOMAIN/rest/api/3/issue" \
+              -u "$JIRA_EMAIL:$JIRA_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d "{
+                \"fields\": {
+                  \"project\": { \"key\": \"$JIRA_PROJECT\" },
+                  \"summary\": \"[$SEVERITY] Dependabot: $PACKAGE\",
+                  \"description\": \"Package: $PACKAGE\nSeverity: $SEVERITY\nAlert: $TITLE\nURL: $URL\",
+                  \"issuetype\": { \"name\": \"Bug\" },
+                  \"labels\": [\"dependabot\", \"security\"]
+                }
+              }"
+
+          done
